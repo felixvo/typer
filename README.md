@@ -14,24 +14,52 @@ A single Python file with no dependencies.
 - **Personal bests and history**: saved between runs, shown per mode
 - **Themes and layout settings**: classic, ocean, matrix, sunset, mono; adjustable letter and line spacing, text width, visible lines, and cursor style
 
-## Install & run
+## Install
+
+One command, no Python needed:
+
+**macOS / Linux**
+```sh
+curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/typer/main/install.sh | sh
+```
+
+**Windows (PowerShell)**
+```powershell
+irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/typer/main/install.ps1 | iex
+```
+
+Then run `typer`. You can also download a binary yourself from the
+[Releases](https://github.com/YOUR_GITHUB_USERNAME/typer/releases/latest) page.
+
+<details>
+<summary>Run from source with Python instead</summary>
 
 Requires Python 3.8+. macOS and Linux work out of the box. On Windows, run
 `pip install windows-curses` first.
 
 ```sh
-git clone https://github.com/<your-username>/typer.git
+git clone https://github.com/YOUR_GITHUB_USERNAME/typer.git
 cd typer
 python3 typer.py
 ```
+</details>
+
+<details>
+<summary>Uninstall</summary>
+
+macOS / Linux: `rm ~/.local/bin/typer`. Windows: delete `%LOCALAPPDATA%\Programs\typer`.
+Your history and settings are in `~/.typer_history.json` and `~/.typer_config.json`.
+</details>
+
+## Usage
 
 Jump straight into a test:
 
 ```sh
-python3 typer.py --time 60     # 60-second test
-python3 typer.py --words 25    # 25 random words
-python3 typer.py --quote       # a short quote
-python3 typer.py -w 50 -p      # 50 words with punctuation & capitals
+typer --time 60     # 60-second test
+typer --words 25    # 25 random words
+typer --quote       # a short quote
+typer -w 50 -p      # 50 words with punctuation & capitals
 ```
 
 ## Keys

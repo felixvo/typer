@@ -1,0 +1,75 @@
+# Builds standalone binaries (no Python needed) and attaches them to a GitHub Release.
+# Trigger: push a tag like v0.1.0   ->   git tag v0.1.0 && git push origin v0.1.0
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch: # manual run: builds binaries as workflow artifacts, no release
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-22.04
+            asset: typer-linux-x86_64
+          - os: ubuntu-22.04-arm
+            asset: typer-linux-arm64
+          - os: macos-latest
+            asset: typer-macos-arm64
+          - os: macos-15-intel
+            asset: typer-macos-x86_64
+          - os: windows-latest
+            asset: typer-windows-x86_64.exe
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install build tools
+        shell: bash
+        run: |
+          pip install pyinstaller
+          if [ "$RUNNER_OS" = "Windows" ]; then pip install windows-curses; fi
+
+      - name: Build
+        run: pyinstaller --onefile --name typer typer.py
+
+      - name: Smoke test
+        shell: bash
+        run: ./dist/typer --help
+
+      - name: Rename
+        shell: bash
+        run: |
+          mkdir out
+          if [ "$RUNNER_OS" = "Windows" ]; then src=dist/typer.exe; else src=dist/typer; fi
+          cp "$src" "out/${{ matrix.asset }}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: out/*
+
+  release:
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" out/* --repo "$GITHUB_REPOSITORY" --generate-notes
