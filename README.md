@@ -21,16 +21,16 @@ One command, no Python needed:
 
 **macOS / Linux**
 ```sh
-curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/typer/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/felixvo/typer/main/install.sh | sh
 ```
 
 **Windows (PowerShell)**
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/typer/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/felixvo/typer/main/install.ps1 | iex
 ```
 
 Then run `typer`. You can also download a binary yourself from the
-[Releases](https://github.com/YOUR_GITHUB_USERNAME/typer/releases/latest) page.
+[Releases](https://github.com/felixvo/typer/releases/latest) page.
 
 <details>
 <summary>Run from source with Python instead</summary>
@@ -39,7 +39,7 @@ Requires Python 3.8+. macOS and Linux work out of the box. On Windows, run
 `pip install windows-curses` first.
 
 ```sh
-git clone https://github.com/YOUR_GITHUB_USERNAME/typer.git
+git clone https://github.com/felixvo/typer.git
 cd typer
 python3 typer.py
 ```

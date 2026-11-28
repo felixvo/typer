@@ -1,9 +1,9 @@
 #!/bin/sh
 # Install typer (macOS / Linux):
-#   curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/typer/main/install.sh | sh
+#   curl -fsSL https://raw.githubusercontent.com/felixvo/typer/main/install.sh | sh
 set -eu
 
-REPO="${TYPER_REPO:-YOUR_GITHUB_USERNAME/typer}"
+REPO="${TYPER_REPO:-felixvo/typer}"
 BIN_DIR="${TYPER_BIN_DIR:-$HOME/.local/bin}"
 
 case "$(uname -s)" in

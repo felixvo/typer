@@ -1,8 +1,8 @@
 # Install typer (Windows PowerShell):
-#   irm https://raw.githubusercontent.com/YOUR_GITHUB_USERNAME/typer/main/install.ps1 | iex
+#   irm https://raw.githubusercontent.com/felixvo/typer/main/install.ps1 | iex
 $ErrorActionPreference = 'Stop'
 
-$Repo = if ($env:TYPER_REPO) { $env:TYPER_REPO } else { 'YOUR_GITHUB_USERNAME/typer' }
+$Repo = if ($env:TYPER_REPO) { $env:TYPER_REPO } else { 'felixvo/typer' }
 $Dir = Join-Path $env:LOCALAPPDATA 'Programs\typer'
 $Url = "https://github.com/$Repo/releases/latest/download/typer-windows-x86_64.exe"
 
