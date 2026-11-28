@@ -9,6 +9,7 @@ import curses
 import json
 import os
 import random
+import sys
 import time
 from datetime import datetime
 from pathlib import Path
@@ -28,7 +29,76 @@ THEMES = {
     "mono": ("default", "red", "grey", "default", "default"),
 }
 
-SETTINGS = [  # (label, config key, choices)
+# Word lists and quotes live in data files:
+#   <data dir>/words/<language>/<list>.txt   one or more words per line
+#   <data dir>/quotes/<language>.txt         one quote per line
+# Lines starting with # are ignored. Files in the user dir add to / override the built-in ones.
+APP_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
+USER_DIR = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "typer"
+DATA_DIRS = [APP_DIR / "data", USER_DIR]
+
+# used only if no data files can be found at all
+FALLBACK_WORDS = "the be to of and a in that have it for not on with he as you do at this".split()
+FALLBACK_QUOTE = "The quick brown fox jumps over the lazy dog."
+
+
+def list_languages():
+    langs = {d.name for base in DATA_DIRS if (base / "words").is_dir()
+             for d in (base / "words").iterdir() if d.is_dir()}
+    return sorted(langs) or ["english"]
+
+
+def list_wordlists(lang):
+    """{list name: path}, sorted small to large ("200", "1k", "5k", "10k", then custom names)."""
+    found = {}
+    for base in DATA_DIRS:
+        folder = base / "words" / lang
+        if folder.is_dir():
+            for f in folder.glob("*.txt"):
+                found[f.stem] = f
+
+    def size(name):
+        n = name.lower()
+        try:
+            return (0, float(n[:-1]) * 1000 if n.endswith("k") else float(n), n)
+        except ValueError:
+            return (1, 0, n)
+    return {k: found[k] for k in sorted(found, key=size)} or {"200": None}
+
+
+def read_lines(path):
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return []
+    return [ln.strip() for ln in text.splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+
+
+_cache = {}
+
+
+def load_words(lang, name):
+    key = ("words", lang, name)
+    if key not in _cache:
+        path = list_wordlists(lang).get(name)
+        words = [w for ln in read_lines(path) for w in ln.split()] if path else []
+        _cache[key] = words or FALLBACK_WORDS
+    return _cache[key]
+
+
+def load_quotes(lang):
+    key = ("quotes", lang)
+    if key not in _cache:
+        quotes = [q for base in DATA_DIRS for q in read_lines(base / "quotes" / f"{lang}.txt")]
+        if not quotes and lang != "english":
+            quotes = load_quotes("english")
+        _cache[key] = quotes or [FALLBACK_QUOTE]
+    return _cache[key]
+
+
+SETTINGS = [  # (label, config key, choices or a function returning them)
+    ("language", "language", list_languages),
+    ("word list", "wordlist", lambda: list(list_wordlists(CFG["language"]))),
     ("theme", "theme", list(THEMES)),
     ("letter spacing", "letter_spacing", [0, 1, 2]),
     ("line spacing", "line_spacing", [0, 1, 2]),
@@ -36,49 +106,20 @@ SETTINGS = [  # (label, config key, choices)
     ("visible lines", "lines", [2, 3, 4, 5, 6]),
     ("cursor", "cursor", ["underline", "block", "none"]),
 ]
-DEFAULTS = {"theme": "classic", "letter_spacing": 0, "line_spacing": 0,
-            "width": 72, "lines": 3, "cursor": "underline"}
+DEFAULTS = {"language": "english", "wordlist": "200", "theme": "classic", "letter_spacing": 0,
+            "line_spacing": 0, "width": 72, "lines": 3, "cursor": "underline"}
 CFG = dict(DEFAULTS)
 
-WORDS = """
-the be to of and a in that have it for not on with he as you do at this but his by
-from they we say her she or an will my one all would there their what so up out if
-about who get which go me when make can like time no just him know take people into
-year your good some could them see other than then now look only come its over think
-also back after use two how our work first well way even new want because any these
-give day most us great between need large often hand high place hold turn world point
-small number off always move play spell air away animal house page letter mother answer
-found study still learn should earth father head stand own world under story saw left
-few while along might close something seem next hard open example begin life always
-those both paper together got group often run important until children side feet car
-mile night walk white sea began grow took river four carry state once book hear stop
-without second later miss idea enough eat face watch far real almost let above girl
-sometimes mountain cut young talk soon list song being leave family body music color
-stand sun question fish area mark dog horse birds problem complete room knew since ever
-piece told usually friends easy heard order red door sure become top ship across today
-during short better best however low hours black products happened whole measure
-remember early waves reached listen wind rock space covered fast several himself toward
-five step morning passed vowel true hundred against pattern table north slowly money
-map farm pulled draw voice seen cold cried plan notice south sing war ground fall king
-town unit figure certain field travel wood fire upon done english road half ten fly
-gave box finally wait correct quickly person became shown minutes strong verb stars
-front feel fact inches street decided contain course surface produce building ocean
-""".split()
 
-QUOTES = [
-    "The quick brown fox jumps over the lazy dog while the cat watches from the fence.",
-    "A small habit repeated every day will quietly outgrow any burst of motivation.",
-    "Good code is written twice: once to make it work, and once to make it clear.",
-    "The river does not hurry, yet it carves canyons out of solid stone over time.",
-    "Measure twice and cut once, unless the board is cheap and the deadline is near.",
-    "Every expert was once a beginner who refused to stop practicing the basics.",
-    "Rain tapped against the window as the old lighthouse keeper wound the clock.",
-    "Speed comes from accuracy, and accuracy comes from slowing down at first.",
-    "She packed a map, a lantern, and a stubborn sense of curiosity for the trip.",
-    "Five quacking zephyrs jolt my wax bed, and nobody seems to mind very much.",
-    "The best time to plant a tree was years ago; the second best time is today.",
-    "Keep your wrists relaxed, your eyes on the screen, and your fingers on home row.",
-]
+def choices_for(choices):
+    return choices() if callable(choices) else choices
+
+
+def fix_wordlist():
+    """Make sure the selected word list exists for the selected language."""
+    lists = list(list_wordlists(CFG["language"]))
+    if CFG["wordlist"] not in lists:
+        CFG["wordlist"] = "200" if "200" in lists else lists[0]
 
 MODES = [
     ("words 10", "words", 10),
@@ -118,9 +159,12 @@ def load_config():
         saved = json.loads(CONFIG_FILE.read_text())
     except (OSError, ValueError):
         saved = {}
-    for label, key, choices in SETTINGS:
-        if saved.get(key) in choices:
+    for label, key, choices in SETTINGS:  # in order, so "word list" sees the loaded language
+        if saved.get(key) in choices_for(choices):
             CFG[key] = saved[key]
+    if CFG["language"] not in list_languages():
+        CFG["language"] = list_languages()[0]
+    fix_wordlist()
 
 
 def save_config():
@@ -150,7 +194,15 @@ def cursor_attr():
 
 
 def mode_key(mode, punct):
-    return mode[0] + (" +punct" if punct and mode[1] != "quote" else "")
+    """History key, e.g. "words 25", "time 30s +punct french 5k", "quote german"."""
+    key, lang, wl = mode[0], CFG["language"], CFG["wordlist"]
+    if mode[1] == "quote":
+        return key if lang == "english" else f"{key} {lang}"
+    if punct:
+        key += " +punct"
+    if (lang, wl) != ("english", "200"):
+        key += f" {lang} {wl}"
+    return key
 
 
 def best_wpm(history, key):
@@ -161,9 +213,10 @@ def best_wpm(history, key):
 def make_text(mode, punct):
     _, kind, n = mode
     if kind == "quote":
-        return random.choice(QUOTES)
+        return random.choice(load_quotes(CFG["language"]))
     count = n if kind == "words" else 250
-    words = [random.choice(WORDS) for _ in range(count)]
+    pool = load_words(CFG["language"], CFG["wordlist"])
+    words = [random.choice(pool) for _ in range(count)]
     if punct:
         capitalize = True
         for i, w in enumerate(words):
@@ -474,12 +527,12 @@ def show_history(scr, history):
             center(scr, 3, f"{len(history)} tests · last-10 average {avg:.0f} wpm · "
                            f"all-time best {max(r['wpm'] for r in history):.0f} wpm")
             rows = max(1, h - 8)
-            x = max(0, (w - 62) // 2)
-            put(scr, 5, x, f"{'date':<19}  {'mode':<18} {'wpm':>5} {'acc':>6} {'raw':>5}",
+            x = max(0, (w - 74) // 2)
+            put(scr, 5, x, f"{'date':<19}  {'mode':<30} {'wpm':>5} {'acc':>6} {'raw':>5}",
                 curses.color_pair(DIM) | curses.A_BOLD)
             for i, r in enumerate(reversed(history[-rows:])):
                 put(scr, 6 + i, x,
-                    f"{r['date'].replace('T', ' '):<19}  {r['mode']:<18} "
+                    f"{r['date'].replace('T', ' '):<19}  {r['mode']:<30} "
                     f"{r['wpm']:>5.0f} {r['acc']:>5.1f}% {r['raw']:>5.0f}")
         center(scr, h - 2, "any key to go back", curses.color_pair(DIM))
         scr.refresh()
@@ -515,9 +568,10 @@ def show_settings(scr):
                 state = "cursor" if i == len(typed) else "todo"
             draw_char(scr, py + 1, px + i * cell, ch, state)
 
-        center(scr, py + 3, "font & text size come from your terminal: ⌘+ / ⌘− to resize,",
+        center(scr, py + 3, "font & text size come from your terminal (⌘+ / ⌘− to resize)",
                curses.color_pair(DIM))
-        center(scr, py + 4, "change the font in your terminal's settings/profile",
+        home = str(USER_DIR).replace(str(Path.home()), "~", 1)
+        center(scr, py + 4, f"add your own word lists & quotes in {home}/words and {home}/quotes",
                curses.color_pair(DIM))
         center(scr, h - 2, "↑↓ select · ←→ change · r reset · esc back", curses.color_pair(DIM))
         scr.refresh()
@@ -535,12 +589,19 @@ def show_settings(scr):
             step = 1
         elif k == "r":
             CFG.update(DEFAULTS)
+            if CFG["language"] not in list_languages():
+                CFG["language"] = list_languages()[0]
+            fix_wordlist()
             apply_theme()
         elif k in ("\x1b", "q", "s"):
             save_config()
             return
         if step:
-            CFG[key] = choices[(choices.index(CFG[key]) + step) % len(choices)]
+            options = choices_for(choices)
+            pos = options.index(CFG[key]) if CFG[key] in options else 0
+            CFG[key] = options[(pos + step) % len(options)]
+            if key == "language":
+                fix_wordlist()
             if key == "theme":
                 apply_theme()
 
@@ -563,6 +624,8 @@ def menu(scr, state, history):
                 put(scr, y + 3 + i, x, f"  {label} ")
         p = "on" if state["punct"] else "off"
         put(scr, y + 4 + len(MODES), x, f"  punctuation: {p}", curses.color_pair(DIM))
+        put(scr, y + 5 + len(MODES), x, f"  language:    {CFG['language']} · {CFG['wordlist']}",
+            curses.color_pair(DIM))
         center(scr, h - 2, "↑↓ select · enter start · p punctuation · s settings · h history · q quit",
                curses.color_pair(DIM))
         scr.refresh()
@@ -603,6 +666,10 @@ def main(scr, start_mode, state):
     curses.start_color()
     curses.use_default_colors()
     load_config()
+    for key in ("language", "wordlist"):  # command-line overrides
+        if state.get(key):
+            CFG[key] = state[key]
+    fix_wordlist()
     apply_theme()
 
     history = load_history()
@@ -622,7 +689,22 @@ def cli():
     g.add_argument("-t", "--time", type=int, metavar="SEC", help="timed test")
     g.add_argument("-q", "--quote", action="store_true", help="type a quote")
     ap.add_argument("-p", "--punct", action="store_true", help="add punctuation & capitals")
+    ap.add_argument("-l", "--lang", metavar="LANG", help="language, e.g. english, spanish")
+    ap.add_argument("-L", "--list", metavar="LIST", help="word list, e.g. 200, 1k, 5k, 10k")
+    ap.add_argument("--languages", action="store_true", help="show languages & word lists, then exit")
     args = ap.parse_args()
+
+    if args.languages:
+        for lang in list_languages():
+            print(f"{lang:<12} {', '.join(list_wordlists(lang))}")
+        print(f"\nAdd your own in {USER_DIR}/words/<language>/<list>.txt and {USER_DIR}/quotes/<language>.txt")
+        return
+    if args.lang and args.lang not in list_languages():
+        ap.error(f"unknown language '{args.lang}'. Available: {', '.join(list_languages())}")
+    if args.list:
+        lang = args.lang or "english"
+        if args.list not in list_wordlists(lang):
+            ap.error(f"no word list '{args.list}' for {lang}. Available: {', '.join(list_wordlists(lang))}")
 
     start = None
     if args.words:
@@ -631,7 +713,8 @@ def cli():
         start = (f"time {args.time}s", "time", args.time)
     elif args.quote:
         start = MODES[-1]
-    state = {"idx": 1, "punct": args.punct}
+    state = {"idx": 1, "punct": args.punct, "language": args.lang,
+             "wordlist": args.list or ("200" if args.lang else None)}
     try:
         curses.wrapper(main, start, state)
     except KeyboardInterrupt:

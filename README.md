@@ -1,13 +1,14 @@
 # typer
 
-A minimal typing practice app for the terminal.
-A single Python file with no dependencies.
+A minimal typing practice app for the terminal, in several languages.
+No dependencies beyond Python's standard library.
 
 ![Typing a test](screenshots/typing.svg)
 
 ## Features
 
 - **Test modes**: 10 / 25 / 50 words, 15 / 30 / 60 second timed tests, or quotes
+- **Languages & word lists**: English, Spanish, French, and German, each with the 200 / 1k / 5k / 10k most common words. You can add your own languages, word lists, and quotes
 - **Punctuation mode**: adds capitals and punctuation to word tests
 - **Live feedback**: correct letters turn green, mistakes red, and missed spaces show as `_`
 - **Results**: WPM, raw WPM, accuracy, errors, and a WPM-over-time sparkline
@@ -60,6 +61,8 @@ typer --time 60     # 60-second test
 typer --words 25    # 25 random words
 typer --quote       # a short quote
 typer -w 50 -p      # 50 words with punctuation & capitals
+typer -l spanish -L 1k   # Spanish, 1000 most common words
+typer --languages   # list available languages & word lists
 ```
 
 ## Keys
@@ -89,12 +92,59 @@ typer -w 50 -p      # 50 words with punctuation & capitals
 |----------|---------|
 | ![Settings](screenshots/settings.svg) | ![History](screenshots/history.svg) |
 
+## Languages & word lists
+
+Choose a language and word list in **settings** (`s`), or with `--lang` / `--list`.
+
+| Language | Word lists        | Quotes |
+|----------|-------------------|--------|
+| english  | 200, 1k, 5k, 10k  | yes    |
+| spanish  | 200, 1k, 5k, 10k  | yes    |
+| french   | 200, 1k, 5k, 10k  | yes    |
+| german   | 200, 1k, 5k, 10k  | yes    |
+
+A word list such as `1k` contains the 1,000 most common words in that language.
+
+### Add your own
+
+Word lists and quotes are plain text files. Put your own in `~/.config/typer/`
+(or `$XDG_CONFIG_HOME/typer/`), using the same layout as the built-in [`data/`](data) folder:
+
+```
+~/.config/typer/
+├── words/
+│   ├── english/
+│   │   └── programming.txt     # new word list for an existing language
+│   └── vietnamese/
+│       └── basic.txt           # a whole new language
+└── quotes/
+    ├── english.txt             # added to the built-in English quotes
+    └── vietnamese.txt
+```
+
+- **Word lists**: words separated by spaces or new lines.
+- **Quotes**: one quote per line.
+- Lines starting with `#` are ignored.
+- A file with the same name as a built-in list replaces it.
+- A language with no quotes file uses the English quotes.
+
+New lists show up in settings the next time you start typer.
+
 ## Data
 
 - `~/.typer_history.json`: your results (the last 500 are kept)
 - `~/.typer_config.json`: your settings
 
 Delete either file to reset it.
+
+## Credits
+
+The 200 / 1k / 5k / 10k word lists are derived from
+[FrequencyWords](https://github.com/hermitdave/FrequencyWords) by Hermit Dave
+(built from OpenSubtitles 2018, licensed [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).
+They were filtered with the
+[LDNOOBW](https://github.com/LDNOOBW/List-of-Dirty-Naughty-Obscene-and-Otherwise-Bad-Words) lists.
+Regenerate them with `python3 tools/build_wordlists.py`.
 
 ## Tips
 

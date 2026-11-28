@@ -41,11 +41,13 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then pip install windows-curses; fi
 
       - name: Build
-        run: pyinstaller --onefile --name typer typer.py
+        run: pyinstaller --onefile --name typer --add-data "data:data" typer.py
 
       - name: Smoke test
         shell: bash
-        run: ./dist/typer --help
+        run: |
+          ./dist/typer --help
+          ./dist/typer --languages
 
       - name: Rename
         shell: bash
