@@ -11,7 +11,9 @@ No dependencies beyond Python's standard library.
 - **Languages & word lists**: English, Spanish, French, and German, each with the 200 / 1k / 5k / 10k most common words. You can add your own languages, word lists, and quotes
 - **Punctuation mode**: adds capitals and punctuation to word tests
 - **Live feedback**: correct letters turn green, mistakes red, and missed spaces show as `_`
-- **Results**: WPM, raw WPM, accuracy, errors, and a WPM-over-time sparkline
+- **Results**: WPM, raw WPM, accuracy, errors, a WPM-over-time sparkline, and the words you missed
+- **Weak-word practice**: words you mistype show up more often in later tests. Each clean pass makes a word less likely, until it drops off the list. Set it to off / some / lots in settings, and see your list in history
+- **Error stats** (`e` in the menu): your overall error rate and accuracy trend, a keyboard heatmap of error rate per key (QWERTY, QWERTZ or AZERTY depending on the language), your worst keys, common mix-ups (for example `e → r`), and your most-missed words. Kept per language
 - **Personal bests and history**: saved between runs, shown per mode
 - **Themes and layout settings**: classic, ocean, matrix, sunset, mono; adjustable letter and line spacing, text width, visible lines, and cursor style
 
@@ -50,7 +52,7 @@ python3 typer.py
 
 macOS / Linux: `rm -rf ~/.local/share/typer ~/.local/bin/typer`.
 Windows: delete `%LOCALAPPDATA%\Programs\typer`.
-Your history and settings are in `~/.typer_history.json` and `~/.typer_config.json`.
+Your history, settings and weak words are in `~/.typer_history.json`, `~/.typer_config.json` and `~/.typer_weak_words.json`.
 </details>
 
 ## Usage
@@ -75,6 +77,7 @@ typer --languages   # list available languages & word lists
 |          | `p`              | toggle punctuation          |
 |          | `s`              | settings                    |
 |          | `h`              | history                     |
+|          | `e`              | error stats                 |
 |          | `q`              | quit                        |
 | Test     | `backspace`      | delete a character          |
 |          | `ctrl+w`         | delete a word               |
@@ -82,6 +85,8 @@ typer --languages   # list available languages & word lists
 |          | `esc`            | back to menu                |
 | Results  | `enter` / `tab`  | go again                    |
 |          | `esc`            | menu                        |
+| Errors   | `←` `→`          | switch language             |
+|          | `c`              | clear stats for a language  |
 
 ## Screenshots
 
@@ -92,6 +97,10 @@ typer --languages   # list available languages & word lists
 | Settings | History |
 |----------|---------|
 | ![Settings](screenshots/settings.svg) | ![History](screenshots/history.svg) |
+
+**Error stats**: a heatmap of error rate per key, your worst keys, common mix-ups, and your most-missed words
+
+![Error stats](screenshots/errors.svg)
 
 ## Languages & word lists
 
@@ -135,6 +144,8 @@ New lists show up in settings the next time you start typer.
 
 - `~/.typer_history.json`: your results (the last 500 are kept)
 - `~/.typer_config.json`: your settings
+- `~/.typer_errors.json`: keystroke and word error counts, per language, for the error stats screen
+- `~/.typer_weak_words.json`: words you've mistyped, per language, with a weight from 1 to 6 (delete it to start over)
 
 Delete either file to reset it.
 

@@ -1,0 +1,261 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="996" height="670" viewBox="0 0 996 670">
+<rect width="100%" height="100%" rx="10" fill="#1e1e2e"/>
+<rect width="100%" height="34" rx="10" fill="#181825"/>
+<rect y="24" width="100%" height="10" fill="#181825"/>
+<circle cx="20" cy="17.0" r="6" fill="#f38ba8"/>
+<circle cx="40" cy="17.0" r="6" fill="#f9e2af"/>
+<circle cx="60" cy="17.0" r="6" fill="#a6e3a1"/>
+<text x="498.0" y="22.0" fill="#7f849c" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13">typer</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16">
+<text x="421.2" y="87" fill="#f9e2af" font-weight="bold" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">errors</text>
+<text x="488.4" y="87" fill="#f9e2af" font-weight="bold" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">·</text>
+<text x="507.6" y="87" fill="#f9e2af" font-weight="bold" textLength="67.2" lengthAdjust="spacing" xml:space="preserve">english</text>
+<text x="277.2" y="127" fill="#cdd6f4" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">7,868</text>
+<text x="334.8" y="127" fill="#cdd6f4" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">keys</text>
+<text x="382.8" y="127" fill="#cdd6f4" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">typed</text>
+<text x="440.4" y="127" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">·</text>
+<text x="459.6" y="127" fill="#cdd6f4" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">166</text>
+<text x="498.0" y="127" fill="#cdd6f4" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">wrong</text>
+<text x="555.6" y="127" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">·</text>
+<text x="574.8" y="127" fill="#cdd6f4" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">error</text>
+<text x="632.4" y="127" fill="#cdd6f4" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">rate</text>
+<text x="680.4" y="127" fill="#cdd6f4" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">2.1%</text>
+<text x="267.6" y="147" fill="#6c7086" textLength="86.4" lengthAdjust="spacing" xml:space="preserve">accuracy,</text>
+<text x="363.6" y="147" fill="#6c7086" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">last</text>
+<text x="411.6" y="147" fill="#6c7086" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">14</text>
+<text x="440.4" y="147" fill="#6c7086" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">tests</text>
+<rect x="507.6" y="149.5" width="9.9" height="2.8" fill="#6c7086"/>
+<rect x="517.2" y="139.5" width="9.9" height="12.8" fill="#6c7086"/>
+<rect x="526.8" y="137.0" width="9.9" height="15.3" fill="#6c7086"/>
+<rect x="536.4" y="139.5" width="9.9" height="12.8" fill="#6c7086"/>
+<rect x="546.0" y="134.5" width="9.9" height="17.8" fill="#6c7086"/>
+<rect x="555.6" y="142.0" width="9.9" height="10.3" fill="#6c7086"/>
+<rect x="565.2" y="137.0" width="9.9" height="15.3" fill="#6c7086"/>
+<rect x="574.8" y="142.0" width="9.9" height="10.3" fill="#6c7086"/>
+<rect x="584.4" y="137.0" width="9.9" height="15.3" fill="#6c7086"/>
+<rect x="594.0" y="134.5" width="9.9" height="17.8" fill="#6c7086"/>
+<rect x="603.6" y="134.5" width="9.9" height="17.8" fill="#6c7086"/>
+<rect x="613.2" y="132.0" width="9.9" height="20.3" fill="#6c7086"/>
+<rect x="622.8" y="137.0" width="9.9" height="15.3" fill="#6c7086"/>
+<rect x="632.4" y="134.5" width="9.9" height="17.8" fill="#6c7086"/>
+<text x="661.2" y="147" fill="#6c7086" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">93–99%</text>
+<text x="238.8" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="258.0" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">q</text>
+<text x="277.2" y="187" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="306.0" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">w</text>
+<text x="325.2" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="334.8" y="187" fill="#f38ba8" font-weight="bold" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="354.0" y="187" fill="#f38ba8" font-weight="bold" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">e</text>
+<text x="373.2" y="187" fill="#f38ba8" font-weight="bold" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="382.8" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="402.0" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">r</text>
+<text x="421.2" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="430.8" y="187" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="450.0" y="187" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">t</text>
+<text x="469.2" y="187" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="478.8" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="498.0" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">y</text>
+<text x="517.2" y="187" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="546.0" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">u</text>
+<text x="565.2" y="187" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="594.0" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">i</text>
+<text x="613.2" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="622.8" y="187" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="642.0" y="187" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">o</text>
+<text x="661.2" y="187" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="670.8" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="690.0" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">p</text>
+<text x="709.2" y="187" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="258.0" y="207" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="306.0" y="207" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="354.0" y="207" fill="#f38ba8" font-weight="bold" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">7%</text>
+<text x="402.0" y="207" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="450.0" y="207" fill="#f9e2af" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">4%</text>
+<text x="498.0" y="207" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="546.0" y="207" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="594.0" y="207" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">1%</text>
+<text x="642.0" y="207" fill="#f9e2af" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">6%</text>
+<text x="690.0" y="207" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="258.0" y="227" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="277.2" y="227" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">a</text>
+<text x="296.4" y="227" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="306.0" y="227" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="325.2" y="227" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">s</text>
+<text x="344.4" y="227" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="373.2" y="227" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">d</text>
+<text x="392.4" y="227" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="421.2" y="227" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">f</text>
+<text x="440.4" y="227" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="469.2" y="227" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">g</text>
+<text x="488.4" y="227" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="498.0" y="227" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="517.2" y="227" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">h</text>
+<text x="536.4" y="227" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="546.0" y="227" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="565.2" y="227" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">j</text>
+<text x="584.4" y="227" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="613.2" y="227" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">k</text>
+<text x="632.4" y="227" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="661.2" y="227" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">l</text>
+<text x="680.4" y="227" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="690.0" y="227" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="709.2" y="227" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">;</text>
+<text x="728.4" y="227" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="277.2" y="247" fill="#f9e2af" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">3%</text>
+<text x="325.2" y="247" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="373.2" y="247" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="421.2" y="247" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="469.2" y="247" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="517.2" y="247" fill="#f9e2af" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">5%</text>
+<text x="565.2" y="247" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="613.2" y="247" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="661.2" y="247" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="709.2" y="247" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">·</text>
+<text x="277.2" y="267" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="296.4" y="267" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">z</text>
+<text x="315.6" y="267" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="344.4" y="267" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">x</text>
+<text x="363.6" y="267" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="392.4" y="267" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">c</text>
+<text x="411.6" y="267" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="440.4" y="267" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">v</text>
+<text x="459.6" y="267" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="488.4" y="267" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">b</text>
+<text x="507.6" y="267" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="536.4" y="267" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">n</text>
+<text x="555.6" y="267" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="584.4" y="267" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">m</text>
+<text x="603.6" y="267" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="613.2" y="267" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="632.4" y="267" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">,</text>
+<text x="651.6" y="267" fill="#6c7086" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="680.4" y="267" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">.</text>
+<text x="699.6" y="267" fill="#6c7086" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">][</text>
+<text x="728.4" y="267" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">/</text>
+<text x="747.6" y="267" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="296.4" y="287" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="344.4" y="287" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="392.4" y="287" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="440.4" y="287" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="488.4" y="287" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="536.4" y="287" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">2%</text>
+<text x="584.4" y="287" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">0%</text>
+<text x="632.4" y="287" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">·</text>
+<text x="680.4" y="287" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">·</text>
+<text x="728.4" y="287" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">·</text>
+<text x="334.8" y="307" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">[</text>
+<text x="411.6" y="307" fill="#a6e3a1" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">space</text>
+<text x="526.8" y="307" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">]</text>
+<text x="546.0" y="307" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">1%</text>
+<text x="238.8" y="327" fill="#a6e3a1" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">under</text>
+<text x="296.4" y="327" fill="#a6e3a1" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">2%</text>
+<text x="334.8" y="327" fill="#f9e2af" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">2–6%</text>
+<text x="392.4" y="327" fill="#f38ba8" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">over</text>
+<text x="440.4" y="327" fill="#f38ba8" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">6%</text>
+<text x="469.2" y="327" fill="#f38ba8" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">of</text>
+<text x="498.0" y="327" fill="#f38ba8" textLength="67.2" lengthAdjust="spacing" xml:space="preserve">presses</text>
+<text x="574.8" y="327" fill="#f38ba8" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">wrong</text>
+<text x="123.6" y="367" fill="#6c7086" font-weight="bold" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">worst</text>
+<text x="181.2" y="367" fill="#6c7086" font-weight="bold" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">keys</text>
+<text x="373.2" y="367" fill="#6c7086" font-weight="bold" textLength="67.2" lengthAdjust="spacing" xml:space="preserve">mix-ups</text>
+<text x="450.0" y="367" fill="#6c7086" font-weight="bold" textLength="67.2" lengthAdjust="spacing" xml:space="preserve">(wanted</text>
+<text x="526.8" y="367" fill="#6c7086" font-weight="bold" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">→</text>
+<text x="546.0" y="367" fill="#6c7086" font-weight="bold" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">typed)</text>
+<text x="622.8" y="367" fill="#6c7086" font-weight="bold" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">most</text>
+<text x="670.8" y="367" fill="#6c7086" font-weight="bold" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">missed</text>
+<text x="747.6" y="367" fill="#6c7086" font-weight="bold" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">(*</text>
+<text x="776.4" y="367" fill="#6c7086" font-weight="bold" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">weak)</text>
+<text x="123.6" y="387" fill="#f38ba8" font-weight="bold" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">e</text>
+<text x="200.4" y="387" fill="#f38ba8" font-weight="bold" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">7.1%</text>
+<text x="258.0" y="387" fill="#f38ba8" font-weight="bold" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">61/856</text>
+<text x="411.6" y="387" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">e</text>
+<text x="430.8" y="387" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">→</text>
+<text x="450.0" y="387" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">r</text>
+<text x="526.8" y="387" fill="#cdd6f4" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">61×</text>
+<text x="622.8" y="387" fill="#f38ba8" textLength="76.8" lengthAdjust="spacing" xml:space="preserve">remember</text>
+<text x="757.2" y="387" fill="#f38ba8" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">5/10</text>
+<text x="814.8" y="387" fill="#f38ba8" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">*</text>
+<text x="123.6" y="407" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">o</text>
+<text x="200.4" y="407" fill="#f9e2af" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">5.5%</text>
+<text x="258.0" y="407" fill="#f9e2af" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">28/505</text>
+<text x="411.6" y="407" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">o</text>
+<text x="430.8" y="407" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">→</text>
+<text x="450.0" y="407" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">i</text>
+<text x="526.8" y="407" fill="#cdd6f4" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">28×</text>
+<text x="622.8" y="407" fill="#f38ba8" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">told</text>
+<text x="757.2" y="407" fill="#f38ba8" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">4/10</text>
+<text x="814.8" y="407" fill="#f38ba8" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">*</text>
+<text x="123.6" y="427" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">h</text>
+<text x="200.4" y="427" fill="#f9e2af" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">5.0%</text>
+<text x="258.0" y="427" fill="#f9e2af" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">14/280</text>
+<text x="411.6" y="427" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">t</text>
+<text x="430.8" y="427" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">→</text>
+<text x="450.0" y="427" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">y</text>
+<text x="526.8" y="427" fill="#cdd6f4" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">22×</text>
+<text x="622.8" y="427" fill="#cdd6f4" textLength="76.8" lengthAdjust="spacing" xml:space="preserve">possible</text>
+<text x="757.2" y="427" fill="#cdd6f4" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">4/11</text>
+<text x="123.6" y="447" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">t</text>
+<text x="200.4" y="447" fill="#f9e2af" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">4.3%</text>
+<text x="258.0" y="447" fill="#f9e2af" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">22/506</text>
+<text x="373.2" y="447" fill="#cdd6f4" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">space</text>
+<text x="430.8" y="447" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">→</text>
+<text x="450.0" y="447" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">n</text>
+<text x="526.8" y="447" fill="#cdd6f4" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">14×</text>
+<text x="622.8" y="447" fill="#f38ba8" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">wanted</text>
+<text x="757.2" y="447" fill="#f38ba8" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">3/5</text>
+<text x="814.8" y="447" fill="#f38ba8" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">*</text>
+<text x="123.6" y="467" fill="#f9e2af" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">a</text>
+<text x="200.4" y="467" fill="#f9e2af" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">2.8%</text>
+<text x="258.0" y="467" fill="#f9e2af" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">13/468</text>
+<text x="411.6" y="467" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">h</text>
+<text x="430.8" y="467" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">→</text>
+<text x="450.0" y="467" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">g</text>
+<text x="526.8" y="467" fill="#cdd6f4" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">14×</text>
+<text x="622.8" y="467" fill="#f38ba8" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">months</text>
+<text x="757.2" y="467" fill="#f38ba8" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">3/8</text>
+<text x="814.8" y="467" fill="#f38ba8" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">*</text>
+<text x="123.6" y="487" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">n</text>
+<text x="200.4" y="487" fill="#a6e3a1" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">2.0%</text>
+<text x="258.0" y="487" fill="#a6e3a1" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">9/455</text>
+<text x="411.6" y="487" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">a</text>
+<text x="430.8" y="487" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">→</text>
+<text x="450.0" y="487" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">s</text>
+<text x="526.8" y="487" fill="#cdd6f4" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">13×</text>
+<text x="622.8" y="487" fill="#cdd6f4" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">report</text>
+<text x="757.2" y="487" fill="#cdd6f4" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">3/9</text>
+<text x="123.6" y="507" fill="#a6e3a1" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">i</text>
+<text x="200.4" y="507" fill="#a6e3a1" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">1.2%</text>
+<text x="258.0" y="507" fill="#a6e3a1" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">5/419</text>
+<text x="411.6" y="507" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">n</text>
+<text x="430.8" y="507" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">→</text>
+<text x="450.0" y="507" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">m</text>
+<text x="536.4" y="507" fill="#cdd6f4" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">9×</text>
+<text x="622.8" y="507" fill="#f38ba8" textLength="76.8" lengthAdjust="spacing" xml:space="preserve">actually</text>
+<text x="757.2" y="507" fill="#f38ba8" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">3/9</text>
+<text x="814.8" y="507" fill="#f38ba8" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">*</text>
+<text x="123.6" y="527" fill="#a6e3a1" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">space</text>
+<text x="200.4" y="527" fill="#a6e3a1" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">1.1%</text>
+<text x="258.0" y="527" fill="#a6e3a1" textLength="67.2" lengthAdjust="spacing" xml:space="preserve">14/1239</text>
+<text x="411.6" y="527" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">i</text>
+<text x="430.8" y="527" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">→</text>
+<text x="450.0" y="527" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">u</text>
+<text x="536.4" y="527" fill="#cdd6f4" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">5×</text>
+<text x="622.8" y="527" fill="#f38ba8" textLength="96.0" lengthAdjust="spacing" xml:space="preserve">understand</text>
+<text x="757.2" y="527" fill="#f38ba8" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">2/2</text>
+<text x="814.8" y="527" fill="#f38ba8" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">*</text>
+<text x="622.8" y="547" fill="#f38ba8" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">better</text>
+<text x="757.2" y="547" fill="#f38ba8" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">2/2</text>
+<text x="814.8" y="547" fill="#f38ba8" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">*</text>
+<text x="622.8" y="567" fill="#f38ba8" textLength="67.2" lengthAdjust="spacing" xml:space="preserve">neither</text>
+<text x="757.2" y="567" fill="#f38ba8" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">2/3</text>
+<text x="814.8" y="567" fill="#f38ba8" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">*</text>
+<text x="334.8" y="627" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">c</text>
+<text x="354.0" y="627" fill="#6c7086" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">clear</text>
+<text x="411.6" y="627" fill="#6c7086" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">·</text>
+<text x="430.8" y="627" fill="#6c7086" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">any</text>
+<text x="469.2" y="627" fill="#6c7086" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">other</text>
+<text x="526.8" y="627" fill="#6c7086" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">key</text>
+<text x="565.2" y="627" fill="#6c7086" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">to</text>
+<text x="594.0" y="627" fill="#6c7086" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">go</text>
+<text x="622.8" y="627" fill="#6c7086" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">back</text>
+</g></svg>
