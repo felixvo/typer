@@ -1,19 +1,18 @@
 # typer
 
-A minimal typing practice app for the terminal, with big, easy-to-read text.
+A minimal typing practice app for the terminal.
 A single Python file with no dependencies.
 
 ![Typing a test](screenshots/typing.svg)
 
 ## Features
 
-- **Big text**: letters are drawn about 3× the size of normal terminal text
 - **Test modes**: 10 / 25 / 50 words, 15 / 30 / 60 second timed tests, or quotes
 - **Punctuation mode**: adds capitals and punctuation to word tests
 - **Live feedback**: correct letters turn green, mistakes red, and missed spaces show as `_`
 - **Results**: WPM, raw WPM, accuracy, errors, and a WPM-over-time sparkline
 - **Personal bests and history**: saved between runs, shown per mode
-- **Themes and layout settings**: classic, ocean, matrix, sunset, mono; adjustable letter and line spacing, visible lines, and cursor style
+- **Themes and layout settings**: classic, ocean, matrix, sunset, mono; adjustable letter and line spacing, text width, visible lines, and cursor style
 
 ## Install & run
 
@@ -71,6 +70,5 @@ Delete either file to reset it.
 
 ## Tips
 
-The big letters are drawn by the app itself. The terminal's own font and font size
-are set in your terminal (⌘+ / ⌘− on macOS). If the text doesn't fit, make the
-window wider or zoom out.
+The font and text size come from your terminal. Use ⌘+ / ⌘− (macOS) or your
+terminal's settings to make the text bigger or smaller.

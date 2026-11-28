@@ -28,108 +28,16 @@ THEMES = {
     "mono": ("default", "red", "grey", "default", "default"),
 }
 
-# Big-text font: 3x6 pixel glyphs, drawn with half-block chars as 3 terminal rows.
-FONT_SRC = """
-a ... ##. .## #.# .## ...
-b #.. ##. #.# #.# ##. ...
-c ... .## #.. #.. .## ...
-d ..# .## #.# #.# .## ...
-e ... .#. ### #.. .## ...
-f .## #.. ### #.. #.. ...
-g ... .## #.# .## ..# ##.
-h #.. ##. #.# #.# #.# ...
-i .#. ... .#. .#. .#. ...
-j ..# ... ..# ..# #.# .#.
-k #.. #.# ##. ##. #.# ...
-l ##. .#. .#. .#. ### ...
-m ... ### ### #.# #.# ...
-n ... ##. #.# #.# #.# ...
-o ... .#. #.# #.# .#. ...
-p ... ##. #.# ##. #.. #..
-q ... .## #.# .## ..# ..#
-r ... #.# ##. #.. #.. ...
-s ... .## #.. ..# ##. ...
-t .#. ### .#. .#. ..# ...
-u ... #.# #.# #.# .## ...
-v ... #.# #.# #.# .#. ...
-w ... #.# #.# ### ### ...
-x ... #.# .#. .#. #.# ...
-y ... #.# #.# .## ..# ##.
-z ... ### .#. #.. ### ...
-A .#. #.# ### #.# #.#
-B ##. #.# ##. #.# ##.
-C .## #.. #.. #.. .##
-D ##. #.# #.# #.# ##.
-E ### #.. ##. #.. ###
-F ### #.. ##. #.. #..
-G .## #.. #.# #.# .##
-H #.# #.# ### #.# #.#
-I ### .#. .#. .#. ###
-J ..# ..# ..# #.# .#.
-K #.# #.# ##. #.# #.#
-L #.. #.. #.. #.. ###
-M #.# ### ### #.# #.#
-N ##. #.# #.# #.# #.#
-O .#. #.# #.# #.# .#.
-P ##. #.# ##. #.. #..
-Q .#. #.# #.# ##. .##
-R ##. #.# ##. #.# #.#
-S .## #.. .#. ..# ##.
-T ### .#. .#. .#. .#.
-U #.# #.# #.# #.# .##
-V #.# #.# #.# #.# .#.
-W #.# #.# ### ### #.#
-X #.# #.# .#. #.# #.#
-Y #.# #.# .#. .#. .#.
-Z ### ..# .#. #.. ###
-0 ### #.# #.# #.# ###
-1 .#. ##. .#. .#. ###
-2 ##. ..# .#. #.. ###
-3 ##. ..# .#. ..# ##.
-4 #.# #.# ### ..# ..#
-5 ### #.. ##. ..# ##.
-6 .## #.. ### #.# ###
-7 ### ..# .#. .#. .#.
-8 ### #.# ### #.# ###
-9 ### #.# ### ..# ##.
-. ... ... ... ... .#. ...
-, ... ... ... ... .#. #..
-? ##. ..# .#. ... .#. ...
-! .#. .#. .#. ... .#. ...
-; ... .#. ... ... .#. #..
-: ... .#. ... .#. ... ...
-' .#. .#. ... ... ... ...
-- ... ... ### ... ... ...
-_ ... ... ... ... ... ###
-"""
-
-
-def _build_font():
-    font = {" ": ["   "] * 3}
-    for line in FONT_SRC.strip("\n").splitlines():
-        px = line[2:].split()
-        px += ["..."] * (6 - len(px))
-        rows = []
-        for r in range(0, 6, 2):
-            top, bot = px[r], px[r + 1]
-            rows.append("".join(
-                "█" if t == b == "#" else "▀" if t == "#" else "▄" if b == "#" else " "
-                for t, b in zip(top, bot)))
-        font[line[0]] = rows
-    return font
-
-
-FONT = _build_font()
-
 SETTINGS = [  # (label, config key, choices)
     ("theme", "theme", list(THEMES)),
     ("letter spacing", "letter_spacing", [0, 1, 2]),
     ("line spacing", "line_spacing", [0, 1, 2]),
+    ("text width", "width", [40, 48, 56, 64, 72, 80, 96, 120]),
     ("visible lines", "lines", [2, 3, 4, 5, 6]),
     ("cursor", "cursor", ["underline", "block", "none"]),
 ]
 DEFAULTS = {"theme": "classic", "letter_spacing": 0, "line_spacing": 0,
-            "lines": 3, "cursor": "underline"}
+            "width": 72, "lines": 3, "cursor": "underline"}
 CFG = dict(DEFAULTS)
 
 WORDS = """
@@ -397,9 +305,9 @@ def sparkline(values, width):
 
 def metrics(h, w):
     """(cell width, line step, visible lines, chars per line) for the current settings."""
-    cell = 4 + CFG["letter_spacing"]
-    lstep = 4 + CFG["line_spacing"]  # 3 glyph rows + 1 row for the cursor bar
-    cols = max(5, (w - 4) // cell)
+    cell = 1 + CFG["letter_spacing"]
+    lstep = 1 + CFG["line_spacing"]
+    cols = max(5, min(CFG["width"], w - 4) // cell)
     nlines = max(1, min(CFG["lines"], (h - 6) // lstep))
     return cell, lstep, nlines, cols
 
@@ -412,11 +320,7 @@ def draw_char(scr, y, x, ch, state):
             "bad": curses.color_pair(RED) | curses.A_BOLD,
             "todo": curses.color_pair(DIM),
             "cursor": cursor_attr()}[state]
-    if state == "cursor" and CFG["cursor"] == "underline":
-        attr = curses.color_pair(DIM)
-        put(scr, y + 3, x, "▀▀▀", curses.color_pair(CURSOR) | curses.A_BOLD)
-    for r, row in enumerate(FONT.get(ch, FONT["?"])):
-        put(scr, y + r, x, row, attr)
+    put(scr, y, x, ch, attr)
 
 
 def draw_test(scr, t):
@@ -601,7 +505,7 @@ def show_settings(scr):
 
         # live preview with current theme / spacing / cursor
         cell = metrics(h, w)[0]
-        sample = "the quick"
+        sample = "the quick brown fox"
         py = y + 3 + len(SETTINGS)
         px = max(0, (w - len(sample) * cell) // 2)
         for i, ch in enumerate(sample):
@@ -611,10 +515,9 @@ def show_settings(scr):
                 state = "cursor" if i == len(typed) else "todo"
             draw_char(scr, py + 1, px + i * cell, ch, state)
 
-        note = py + 6
-        center(scr, note, "the terminal's own font & size: ⌘+ / ⌘− to resize,",
+        center(scr, py + 3, "font & text size come from your terminal: ⌘+ / ⌘− to resize,",
                curses.color_pair(DIM))
-        center(scr, note + 1, "change the font in your terminal's settings/profile",
+        center(scr, py + 4, "change the font in your terminal's settings/profile",
                curses.color_pair(DIM))
         center(scr, h - 2, "↑↓ select · ←→ change · r reset · esc back", curses.color_pair(DIM))
         scr.refresh()

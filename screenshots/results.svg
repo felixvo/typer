@@ -7,7 +7,7 @@
 <circle cx="60" cy="17.0" r="6" fill="#a6e3a1"/>
 <text x="498.0" y="22.0" fill="#7f849c" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="13">typer</text>
 <g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="16">
-<text x="488.4" y="247" fill="#f9e2af" font-weight="bold" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">80</text>
+<text x="488.4" y="247" fill="#f9e2af" font-weight="bold" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">81</text>
 <text x="478.8" y="267" fill="#6c7086" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">wpm</text>
 <text x="363.6" y="287" fill="#a6e3a1" font-weight="bold" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">new</text>
 <text x="402.0" y="287" fill="#a6e3a1" font-weight="bold" textLength="76.8" lengthAdjust="spacing" xml:space="preserve">personal</text>
@@ -17,20 +17,20 @@
 <text x="190.8" y="327" fill="#cdd6f4" textLength="76.8" lengthAdjust="spacing" xml:space="preserve">accuracy</text>
 <text x="277.2" y="327" fill="#cdd6f4" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">97.8%</text>
 <text x="354.0" y="327" fill="#cdd6f4" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">raw</text>
-<text x="392.4" y="327" fill="#cdd6f4" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">82</text>
+<text x="392.4" y="327" fill="#cdd6f4" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">83</text>
 <text x="440.4" y="327" fill="#cdd6f4" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">chars</text>
 <text x="498.0" y="327" fill="#cdd6f4" textLength="67.2" lengthAdjust="spacing" xml:space="preserve">132/135</text>
 <text x="594.0" y="327" fill="#cdd6f4" textLength="57.6" lengthAdjust="spacing" xml:space="preserve">errors</text>
 <text x="661.2" y="327" fill="#cdd6f4" textLength="9.6" lengthAdjust="spacing" xml:space="preserve">3</text>
 <text x="699.6" y="327" fill="#cdd6f4" textLength="38.4" lengthAdjust="spacing" xml:space="preserve">time</text>
-<text x="747.6" y="327" fill="#cdd6f4" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">19.7s</text>
+<text x="747.6" y="327" fill="#cdd6f4" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">19.6s</text>
 <text x="459.6" y="347" fill="#6c7086" textLength="48.0" lengthAdjust="spacing" xml:space="preserve">words</text>
 <text x="517.2" y="347" fill="#6c7086" textLength="19.2" lengthAdjust="spacing" xml:space="preserve">25</text>
 <rect x="402.0" y="372.0" width="9.9" height="20.3" fill="#f9e2af"/>
 <rect x="411.6" y="387.0" width="9.9" height="5.3" fill="#f9e2af"/>
-<rect x="421.2" y="384.5" width="9.9" height="7.8" fill="#f9e2af"/>
+<rect x="421.2" y="387.0" width="9.9" height="5.3" fill="#f9e2af"/>
 <rect x="430.8" y="387.0" width="9.9" height="5.3" fill="#f9e2af"/>
-<rect x="440.4" y="389.5" width="9.9" height="2.8" fill="#f9e2af"/>
+<rect x="440.4" y="387.0" width="9.9" height="5.3" fill="#f9e2af"/>
 <rect x="450.0" y="387.0" width="9.9" height="5.3" fill="#f9e2af"/>
 <rect x="459.6" y="387.0" width="9.9" height="5.3" fill="#f9e2af"/>
 <rect x="469.2" y="387.0" width="9.9" height="5.3" fill="#f9e2af"/>
@@ -39,10 +39,10 @@
 <rect x="498.0" y="389.5" width="9.9" height="2.8" fill="#f9e2af"/>
 <rect x="507.6" y="389.5" width="9.9" height="2.8" fill="#f9e2af"/>
 <rect x="517.2" y="389.5" width="9.9" height="2.8" fill="#f9e2af"/>
-<rect x="526.8" y="387.0" width="9.9" height="5.3" fill="#f9e2af"/>
-<rect x="536.4" y="387.0" width="9.9" height="5.3" fill="#f9e2af"/>
+<rect x="526.8" y="389.5" width="9.9" height="2.8" fill="#f9e2af"/>
+<rect x="536.4" y="389.5" width="9.9" height="2.8" fill="#f9e2af"/>
 <rect x="546.0" y="389.5" width="9.9" height="2.8" fill="#f9e2af"/>
-<rect x="555.6" y="387.0" width="9.9" height="5.3" fill="#f9e2af"/>
+<rect x="555.6" y="389.5" width="9.9" height="2.8" fill="#f9e2af"/>
 <rect x="565.2" y="387.0" width="9.9" height="5.3" fill="#f9e2af"/>
 <rect x="574.8" y="387.0" width="9.9" height="5.3" fill="#f9e2af"/>
 <text x="430.8" y="407" fill="#6c7086" textLength="28.8" lengthAdjust="spacing" xml:space="preserve">wpm</text>
