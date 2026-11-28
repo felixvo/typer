@@ -3,13 +3,26 @@
 $ErrorActionPreference = 'Stop'
 
 $Repo = if ($env:TYPER_REPO) { $env:TYPER_REPO } else { 'felixvo/typer' }
-$Dir = Join-Path $env:LOCALAPPDATA 'Programs\typer'
-$Url = "https://github.com/$Repo/releases/latest/download/typer-windows-x86_64.exe"
+$Parent = Join-Path $env:LOCALAPPDATA 'Programs'
+$Dir = Join-Path $Parent 'typer'
+$Url = "https://github.com/$Repo/releases/latest/download/typer-windows-x86_64.zip"
+$Zip = Join-Path ([IO.Path]::GetTempPath()) "typer-$([guid]::NewGuid()).zip"
 
-New-Item -ItemType Directory -Force -Path $Dir | Out-Null
 Write-Host "Downloading typer..."
-Invoke-WebRequest -Uri $Url -OutFile (Join-Path $Dir 'typer.exe') -UseBasicParsing
-Write-Host "Installed typer to $Dir\typer.exe"
+Invoke-WebRequest -Uri $Url -OutFile $Zip -UseBasicParsing
+try {
+    if (Test-Path $Dir) {
+        if (-not (Test-Path (Join-Path $Dir 'typer.exe'))) {
+            throw "$Dir exists but isn't a typer install; not touching it"
+        }
+        Remove-Item -Recurse -Force $Dir
+    }
+    New-Item -ItemType Directory -Force -Path $Parent | Out-Null
+    Expand-Archive -Path $Zip -DestinationPath $Parent -Force  # zip contains a typer\ folder
+} finally {
+    Remove-Item -Force $Zip -ErrorAction SilentlyContinue
+}
+Write-Host "Installed typer to $Dir"
 
 $UserPath = [Environment]::GetEnvironmentVariable('Path', 'User')
 if (-not $UserPath) { $UserPath = '' }

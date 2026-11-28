@@ -29,7 +29,7 @@ curl -fsSL https://raw.githubusercontent.com/felixvo/typer/main/install.sh | sh
 irm https://raw.githubusercontent.com/felixvo/typer/main/install.ps1 | iex
 ```
 
-Then run `typer`. You can also download a binary yourself from the
+Then run `typer`. You can also download a build yourself from the
 [Releases](https://github.com/felixvo/typer/releases/latest) page.
 
 <details>
@@ -48,7 +48,8 @@ python3 typer.py
 <details>
 <summary>Uninstall</summary>
 
-macOS / Linux: `rm ~/.local/bin/typer`. Windows: delete `%LOCALAPPDATA%\Programs\typer`.
+macOS / Linux: `rm -rf ~/.local/share/typer ~/.local/bin/typer`.
+Windows: delete `%LOCALAPPDATA%\Programs\typer`.
 Your history and settings are in `~/.typer_history.json` and `~/.typer_config.json`.
 </details>
 

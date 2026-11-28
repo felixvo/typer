@@ -5,6 +5,7 @@ set -eu
 
 REPO="${TYPER_REPO:-felixvo/typer}"
 BIN_DIR="${TYPER_BIN_DIR:-$HOME/.local/bin}"
+APP_DIR="${TYPER_APP_DIR:-$HOME/.local/share/typer}"
 
 case "$(uname -s)" in
   Darwin) os=macos ;;
@@ -18,20 +19,33 @@ case "$(uname -m)" in
   *) echo "typer: unsupported CPU '$(uname -m)'." >&2; exit 1 ;;
 esac
 
-url="https://github.com/$REPO/releases/latest/download/typer-$os-$arch"
-tmp="$(mktemp)"
-trap 'rm -f "$tmp"' EXIT
+url="${TYPER_URL:-https://github.com/$REPO/releases/latest/download/typer-$os-$arch.tar.gz}"
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
 
 echo "Downloading typer for $os-$arch..."
-if ! curl -fSL --progress-bar "$url" -o "$tmp"; then
+if ! curl -fSL --progress-bar "$url" -o "$tmp/typer.tar.gz"; then
   echo "typer: download failed: $url" >&2
   exit 1
 fi
+tar -xzf "$tmp/typer.tar.gz" -C "$tmp"
+if [ ! -x "$tmp/typer/typer" ]; then
+  echo "typer: unexpected archive contents" >&2
+  exit 1
+fi
 
-mkdir -p "$BIN_DIR"
-chmod +x "$tmp"
-mv "$tmp" "$BIN_DIR/typer"
-echo "Installed typer to $BIN_DIR/typer"
+# replace any previous install (only if APP_DIR really is one), then add a launcher to BIN_DIR
+if [ -e "$APP_DIR" ] && [ ! -x "$APP_DIR/typer" ]; then
+  echo "typer: $APP_DIR exists but isn't a typer install; not touching it" >&2
+  exit 1
+fi
+rm -rf "$APP_DIR"
+mkdir -p "$(dirname "$APP_DIR")" "$BIN_DIR"
+mv "$tmp/typer" "$APP_DIR"
+rm -f "$BIN_DIR/typer"
+printf '#!/bin/sh\nexec "%s/typer" "$@"\n' "$APP_DIR" > "$BIN_DIR/typer"
+chmod +x "$BIN_DIR/typer"
+echo "Installed typer to $APP_DIR (launcher: $BIN_DIR/typer)"
 
 case ":$PATH:" in
   *":$BIN_DIR:"*) echo "Run it with: typer" ;;

@@ -1,4 +1,6 @@
-# Builds standalone binaries (no Python needed) and attaches them to a GitHub Release.
+# Builds standalone apps (no Python needed) and attaches them to a GitHub Release.
+# Uses PyInstaller's folder mode: one-file mode re-extracts on every launch, which is slow
+# (~6s on macOS), so each platform ships as an archive that the install scripts unpack once.
 # Trigger: push a tag like v0.1.0   ->   git tag v0.1.0 && git push origin v0.1.0
 name: release
 
@@ -25,7 +27,7 @@ jobs:
           - os: macos-15-intel
             asset: typer-macos-x86_64
           - os: windows-latest
-            asset: typer-windows-x86_64.exe
+            asset: typer-windows-x86_64
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -41,20 +43,23 @@ jobs:
           if [ "$RUNNER_OS" = "Windows" ]; then pip install windows-curses; fi
 
       - name: Build
-        run: pyinstaller --onefile --name typer --add-data "data:data" typer.py
+        run: pyinstaller --onedir --name typer --add-data "data:data" typer.py
 
       - name: Smoke test
         shell: bash
         run: |
-          ./dist/typer --help
-          ./dist/typer --languages
+          ./dist/typer/typer --help
+          time ./dist/typer/typer --languages
 
-      - name: Rename
+      - name: Package
         shell: bash
         run: |
           mkdir out
-          if [ "$RUNNER_OS" = "Windows" ]; then src=dist/typer.exe; else src=dist/typer; fi
-          cp "$src" "out/${{ matrix.asset }}"
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            (cd dist && 7z a -tzip "../out/${{ matrix.asset }}.zip" typer)
+          else
+            tar -czf "out/${{ matrix.asset }}.tar.gz" -C dist typer
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
